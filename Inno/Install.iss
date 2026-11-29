@@ -1,5 +1,5 @@
 ﻿#define AppName "Worms 2 Plus"
-#define AppVersion "1.7.1.1"
+#define AppVersion "1.7.2"
 #define AppProcess1 "frontend.exe"
 #define AppProcess2 "worms2.exe"
 #define Game "Worms 2"
@@ -630,14 +630,14 @@ zh_Hans.Installing=正在安装%1
 [Run]
 ;Enable DirectPlay (Windows 8+)
 Filename: dism; Parameters: "/online /Enable-Feature /all /FeatureName:DirectPlay /Quiet /NoRestart"; MinVersion: 6.2; StatusMsg: "{cm:Installing,DirectPlay}..."; Flags: runhidden
-;Add TCP & IPX registry entries
-Filename: {app}\dplay-regsetup.exe; Parameters: "/q"; StatusMsg: "{cm:Installing,DirectPlay}..."
 ;Install C++ 2015 Redist
 Filename: {tmp}\vc_redist.x86.exe; Parameters: "/quiet /norestart"; StatusMsg: "{cm:Installing,C++ 2015 Redist}..."
 ;Install .NET Framework 3.0 (Windows XP only)
 Filename: {tmp}\dotnetfx3.exe; Parameters: "/quiet /norestart"; OnlyBelowVersion: 5.2; Check: NETFramework3NotInstalled; StatusMsg: "{cm:Installing,.NET Framework 3}..."
 ;Install .NET Framework 4.6.2 (Windows 8 to before Windows 10 Anniversary update)
 Filename: {tmp}\ndp462-kb3151800-x86-x64-allos-enu.exe; MinVersion: 6.2; OnlyBelowVersion: 10.0.14393; StatusMsg: "{cm:Installing,.NET Framework 4.6.2}..."; Check: NETFramework46NotInstalled;
+;Add TCP & IPX registry entries
+Filename: {app}\dplay-regsetup.exe; Parameters: "/q"; StatusMsg: "{cm:Installing,DirectPlay}..."
 ;Set recommended resolution
 Filename: {app}\settings.exe; Parameters: "/setrec";
 ;Discord link
