@@ -146,21 +146,21 @@ Source: "..\..\Worms2-Maps\*"; DestDir: "{app}"; Flags: ignoreversion recursesub
 
 [InstallDelete]
 ;Delete unneeded/conflicting files that may be present from previous installs
-;Delete wndmode (if present) as it is no longer supported (and the backup of cnc-ddraw)
+;Delete old renderer files
 Type: files; Name: "{app}\wkWndMode.dll";
 Type: files; Name: "{app}\_wkWndMode.dll";
 Type: files; Name: "{app}\wndmode.dll";
 Type: files; Name: "{app}\wndmode.ini";
 Type: files; Name: "{app}\ _ddraw.dll";
 ;Delete old modules
+Type: files; Name: "{app}\fkWaterFix.dll";
 Type: files; Name: "{app}\wkBackflip.dll";
 ;Delete wkDLang for languages that do not require it
 Type: files; Name: "{app}\wkDLang.dll"; Languages: not cs and not is and not pt and not ru
 Type: files; Name: "{app}\wkDLang.ini"; Languages: not cs and not is and not pt and not ru
-;Delete Misc reg files from the root of the game folder 
+;Delete old Misc files 
 Type: files; Name: "{app}\Enable IPX Logging.reg";
 Type: files; Name: "{app}\Reset IPX Config.reg";
-;Remove old Misc files
 Type: files; Name: "{app}\Misc\Enable IPX Logging.reg";
 Type: files; Name: "{app}\Misc\Hotfix - FWP.exe";
 Type: files; Name: "{app}\Misc\Readme.txt";
